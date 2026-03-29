@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Support — AI Email Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#ffffff; --surface:#f9fafb; --border:#e5e7eb; --border-light:#f3f4f6; --text:#111827; --muted:#6b7280; --faint:#9ca3af; --accent:#4f46e5; --green:#10b981; --radius:10px; }
+    body { font-family: 'Geist', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    nav { border-bottom: 1px solid var(--border-light); padding: 14px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .nav-logo-icon { width: 28px; height: 28px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; }
+    .nav-logo-name { font-size: 14px; font-weight: 700; color: var(--text); }
+    .nav-back { font-size: 13px; color: var(--muted); text-decoration: none; }
+    .nav-back:hover { color: var(--text); }
+    .page { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
+    .page-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
+    .meta { font-size: 13px; color: var(--faint); margin-bottom: 48px; }
+    h2 { font-size: 18px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 18px; }
+
+    /* FAQ */
+    .faq { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 48px; }
+    .faq-item { border-bottom: 1px solid var(--border-light); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { width: 100%; background: none; border: none; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 500; text-align: left; padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: background .15s; }
+    .faq-q:hover { background: var(--surface); }
+    .faq-icon { color: var(--faint); font-size: 18px; flex-shrink: 0; transition: transform .2s; }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .faq-a.open { max-height: 300px; }
+    .faq-a-inner { padding: 0 20px 18px; font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.7; }
+    .faq-q.active .faq-icon { transform: rotate(45deg); }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 48px; }
+    .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+    .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .contact-card-icon { font-size: 22px; margin-bottom: 12px; }
+    .contact-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+    .contact-card p { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+    /* PRO NOTIFY */
+    .notify-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; text-align: center; }
+    .notify-box h2 { margin-bottom: 8px; }
+    .notify-box p { color: var(--muted); font-size: 14px; font-weight: 300; margin-bottom: 24px; }
+    .notify-row { display: flex; gap: 8px; max-width: 380px; margin: 0 auto; }
+    .notify-input { flex: 1; padding: 10px 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; color: var(--text); outline: none; transition: border-color .15s; }
+    .notify-input:focus { border-color: var(--accent); }
+    .notify-input::placeholder { color: var(--faint); }
+    .notify-btn { padding: 10px 20px; background: var(--accent); border: none; border-radius: 8px; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: opacity .15s; white-space: nowrap; }
+    .notify-btn:hover { opacity: .85; }
+    .notify-btn:disabled { background: var(--border); color: var(--faint); cursor: default; opacity: 1; }
+    .notify-note { font-size: 11px; color: var(--faint); margin-top: 10px; }
+    .notify-success { display: none; margin-top: 14px; font-size: 13px; color: var(--green); font-weight: 500; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer p, footer a { font-size: 12px; color: var(--faint); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    @media(max-width:640px) { nav, footer { padding: 12px 20px; } .notify-row { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">✦</div>
+    <span class="nav-logo-name">AI Email Shortener</span>
+  </a>
+  <a class="nav-back" href="index.html">← Back to home</a>
+</nav>
+
+<div class="page">
+  <div class="page-label">Help Center</div>
+  <h1>Support</h1>
+  <p class="meta">Find answers or get in touch — we're here to help.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">How do I use the extension? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Open any email in Gmail and look for the <strong>✦ AI — Summarize or Reply</strong> button that appears above the email body. Click it to choose an action: Summarize, Generate Reply, Rewrite Formal, or Rewrite Friendly.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">Do I need to enter an API key? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">No. AI Email Shortener uses a secure server-side proxy — API keys are stored on our Cloudflare infrastructure, not in the extension. You can start using it immediately after installation with no configuration.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">What is the free plan limit? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">The free plan includes 30 AI operations per week. The limit resets automatically every 7 days from the date of installation. You can track your remaining uses in the extension popup.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">Is my email content private? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Yes. Email content is only processed when you explicitly click the ✦ AI button. It is sent via encrypted HTTPS to our Cloudflare proxy for real-time AI processing and is never stored, logged, or shared. See our full Privacy Policy for details.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">The ✦ AI button doesn't appear. What should I do? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Try refreshing the Gmail page (F5) after installing or updating the extension. Make sure you're on mail.google.com. If the button still doesn't appear, try disabling and re-enabling the extension in chrome://extensions.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">What languages are supported? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">The AI automatically detects and responds in the same language as the email. Most major languages are supported including English, Spanish, French, German, Russian, and many more.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggle(this)">What is the keyboard shortcut? <span class="faq-icon">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Press <strong>Ctrl+Shift+S</strong> while an email is open in Gmail to instantly trigger the AI button. This works on Windows and Linux. On Mac use <strong>Cmd+Shift+S</strong>.</div></div>
+    </div>
+  </div>
+
+  <h2>Get in touch</h2>
+  <div class="contact-grid">
+    <a href="mailto:support@aiemailshortener.com" class="contact-card">
+      <div class="contact-card-icon">✉️</div>
+      <h3>Email Support</h3>
+      <p>Send us a message and we'll get back to you within 24 hours.</p>
+    </a>
+    <a href="https://chromewebstore.google.com" class="contact-card" target="_blank">
+      <div class="contact-card-icon">⭐</div>
+      <h3>Leave a Review</h3>
+      <p>Enjoying the extension? A review on the Chrome Web Store helps a lot.</p>
+    </a>
+    <a href="privacy-policy.html" class="contact-card">
+      <div class="contact-card-icon">🔒</div>
+      <h3>Privacy Policy</h3>
+      <p>Read how we handle your data — spoiler: we barely touch it.</p>
+    </a>
+  </div>
+
+  <div class="notify-box">
+    <h2>⚡ Get notified when Pro launches</h2>
+    <p>Unlimited operations, priority processing, reply templates and more.</p>
+    <div class="notify-row">
+      <input type="email" class="notify-input" id="notify-email" placeholder="your@email.com"/>
+      <button class="notify-btn" id="notify-btn" onclick="handleNotify()">Notify me</button>
+    </div>
+    <p class="notify-note">No spam. One email when Pro is ready.</p>
+    <p class="notify-success" id="notify-success">✓ You're on the list! We'll reach out when Pro launches.</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 AI Email Shortener. All rights reserved.</p>
+  <div style="display:flex;gap:20px">
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="support.html">Support</a>
+  </div>
+</footer>
+
+<script>
+  function toggle(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q.active').forEach(q => q.classList.remove('active'));
+    if (!isOpen) { answer.classList.add('open'); btn.classList.add('active'); }
+  }
+
+  function handleNotify() {
+    const input = document.getElementById('notify-email');
+    const btn = document.getElementById('notify-btn');
+    const success = document.getElementById('notify-success');
+    if (input.value && input.value.includes('@')) {
+      btn.disabled = true;
+      btn.textContent = '✓ Done!';
+      success.style.display = 'block';
+      document.querySelector('.notify-row').style.display = 'none';
+    } else {
+      input.style.borderColor = '#ef4444';
+      setTimeout(() => input.style.borderColor = '', 1500);
+    }
+  }
+</script>
+
+</body>
+</html>
